@@ -20,6 +20,9 @@ class Config:
         int(x) for x in os.getenv("ADMIN_IDS", "").replace(" ", "").split(",") if x
     )
 
+    webhook_url: str = os.getenv("WEBHOOK_URL", "") or os.getenv("RENDER_EXTERNAL_URL", "")
+    webhook_secret: str = os.getenv("WEBHOOK_SECRET", "")
+
     openrouter_api_key: str = os.getenv("OPENROUTER_API_KEY", "")
     openrouter_base_url: str = "https://openrouter.ai/api/v1/chat/completions"
     ai_model: str = os.getenv("AI_MODEL", "deepseek/deepseek-chat-v3-0324:free")
